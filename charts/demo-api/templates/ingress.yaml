@@ -1,0 +1,5 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: demo-api, annotations: {kubernetes.io/ingress.class: alb}}
+spec:
+  rules: [{host: {{ .Values.ingress.host }}, http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: demo-api, port: {number: 80}}}}]}}]
